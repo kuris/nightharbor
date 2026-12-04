@@ -1,0 +1,6 @@
+.DS_Store
+tools/cache/
+tools/.voice_cache.json
+tools/yue_out/
+tools/*.wav
+*.log

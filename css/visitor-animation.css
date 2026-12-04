@@ -1,0 +1,63 @@
+/* =========================================================
+ *  야간 당직실 (NIGHT SCHOOL) 방문객·공간 연출 CSS
+ *  - 기존 .vanish / .enter / .exit 특수 애니메이션 보존
+ * ========================================================= */
+.scene-shadow-layer {
+  position: absolute; inset: 0; pointer-events: none; z-index: 2; opacity: 0;
+  background: radial-gradient(ellipse 38% 80% at 50% 62%, rgba(0,0,0,0.86) 0%, rgba(0,0,0,0.38) 50%, transparent 74%);
+  transform: translateX(-14px) scale(0.95);
+  transition: opacity 0.28s ease, transform 0.38s ease;
+}
+.scene-shadow-layer.active { opacity: 0.88; transform: translateX(0) scale(1); }
+.scene-shadow-layer.passing { animation: corridorShadowPass 2.4s ease-in-out forwards; }
+@keyframes corridorShadowPass {
+  0% { opacity: 0; transform: translateX(-45%) scale(0.92); }
+  40% { opacity: 0.4; transform: translateX(0) scale(0.96); }
+  100% { opacity: 0; transform: translateX(48%) scale(0.92); }
+}
+
+.scene-glass-glint {
+  position: absolute; inset: 0; pointer-events: none; z-index: 5; opacity: 0;
+  background: linear-gradient(115deg, transparent 35%, rgba(186, 230, 253, 0.09) 50%, transparent 64%);
+}
+.scene-glass-glint.active { animation: glassGlintSweep 2.4s ease-out forwards; }
+@keyframes glassGlintSweep {
+  0% { opacity: 0; transform: translateX(-30%); }
+  40% { opacity: 1; }
+  100% { opacity: 0; transform: translateX(35%); }
+}
+
+.scene-approach-status {
+  position: absolute; left: 10px; right: 10px; bottom: 52px; z-index: 8;
+  padding: 5px 10px; border-radius: 6px;
+  background: rgba(8, 14, 12, 0.86); border: 1px solid rgba(74, 222, 128, 0.32);
+  color: #dcfce7; font-size: 0.8rem; text-align: center; pointer-events: none;
+  opacity: 0; transform: translateY(4px); transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.scene-approach-status.visible { opacity: 1; transform: translateY(0); }
+
+.portrait-wrap.is-hidden { opacity: 0; pointer-events: none; }
+.portrait-wrap.anim-enter-normal { animation: sEnterNormal 0.4s ease-out forwards; }
+.portrait-wrap.anim-enter-hurried { animation: sEnterHurried 0.26s ease-out forwards; }
+.portrait-wrap.anim-enter-weak { animation: sEnterWeak 0.54s ease-out forwards; }
+.portrait-wrap.anim-enter-silent { animation: sEnterSilent 0.36s ease-in forwards; }
+.portrait-wrap.anim-enter-shadow { animation: sEnterShadow 0.46s ease-out forwards; }
+.portrait-wrap.anim-enter-sudden { animation: sEnterSudden 0.15s ease-out forwards; }
+.portrait-wrap.anim-idle-breathe { animation: sIdleBreathe 4.8s ease-in-out infinite; }
+
+@keyframes sEnterNormal { 0% { opacity: 0; transform: translateX(calc(-50% - 14px)) scale(0.95); filter: brightness(0.65); } 100% { opacity: 1; transform: translateX(-50%) scale(1); filter: brightness(1); } }
+@keyframes sEnterHurried { 0% { opacity: 0; transform: translateX(calc(-50% - 20px)) scale(0.95); } 100% { opacity: 1; transform: translateX(-50%) scale(1); } }
+@keyframes sEnterWeak { 0% { opacity: 0; transform: translateX(-50%) translateY(6px) scale(0.94); filter: brightness(0.6); } 100% { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); filter: brightness(1); } }
+@keyframes sEnterSilent { 0% { opacity: 0; transform: translateX(-50%); filter: brightness(0.5); } 100% { opacity: 1; transform: translateX(-50%); filter: brightness(1); } }
+@keyframes sEnterShadow { 0% { opacity: 0; transform: translateX(-50%) scale(0.96); filter: brightness(0.3); } 100% { opacity: 1; transform: translateX(-50%) scale(1); filter: brightness(1); } }
+@keyframes sEnterSudden { 0% { opacity: 0; transform: translateX(-50%) scale(1.03); } 100% { opacity: 1; transform: translateX(-50%) scale(1); } }
+@keyframes sIdleBreathe { 0%, 100% { transform: translateX(-50%) translateY(0) scaleY(1); } 50% { transform: translateX(-50%) translateY(-1.5px) scaleY(1.007); } }
+
+#app.anim-off .portrait-wrap.anim-idle-breathe,
+#app.anim-off .scene-shadow-layer,
+#app.anim-off .scene-glass-glint { animation: none !important; transition: none !important; }
+#app.anim-simple .portrait-wrap.anim-idle-breathe,
+#app.anim-simple .scene-shadow-layer.passing { animation: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  .portrait-wrap.anim-idle-breathe, .scene-shadow-layer, .scene-glass-glint { animation: none !important; transition: none !important; }
+}

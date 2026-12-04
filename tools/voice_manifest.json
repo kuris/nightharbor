@@ -1,0 +1,29 @@
+{
+  "project": "nightharbor",
+  "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-VoiceDesign-4bit",
+  "language": "Korean",
+  "voices": {
+    "captain": {"instruct": "Korean-speaking middle-aged pirate captain, rich low rough voice, confident and playful swagger, warm humor, natural speech.", "seed": 171501},
+    "rookie": {"instruct": "Korean-speaking young male pirate recruit, nervous lively voice, speaking quickly with clumsy enthusiasm.", "seed": 171502},
+    "merchant": {"instruct": "Korean-speaking adult woman merchant, quick witty and sly voice, warm but teasing, natural speech.", "seed": 171503},
+    "drunk": {"instruct": "Korean-speaking adult male sailor, mildly tipsy slurred voice with irregular pauses, comic not caricatured.", "seed": 171504},
+    "woman_captain": {"instruct": "Korean-speaking adult woman pirate captain, firm confident lower register, calm sharp humor.", "seed": 171505},
+    "hunter": {"instruct": "Korean-speaking adult male treasure hunter, eager and slightly desperate voice, humorous and fast.", "seed": 171506},
+    "messenger": {"instruct": "Korean-speaking adult male harbor messenger, brisk clear formal announcement voice.", "seed": 171507}
+  },
+  "clips": [
+    {"id":"morgan","voice":"captain","fx":"clean","out":"assets/audio/voice/characters/morgan.mp3","text":"오~ 드디어 도착했군! 카리브무역조합의 정식 허가를 받아왔지. 술이 식기 전에 상륙시켜 주게!"},
+    {"id":"jack","voice":"rookie","fx":"clean","out":"assets/audio/voice/characters/jack.mp3","text":"오늘부터 해적입니다! 허가증은 제가 직접 그렸는데 꽤 그럴듯하지 않습니까?"},
+    {"id":"bella","voice":"merchant","fx":"clean","out":"assets/audio/voice/characters/bella.mp3","text":"계피 세 상자, 후추 두 상자. 그리고 제 웃음소리는 면세입니다."},
+    {"id":"tom","voice":"drunk","fx":"clean","out":"assets/audio/voice/characters/tom.mp3","text":"제 이름이요? 잠깐만요. 어제까지는 알고 있었는데."},
+    {"id":"adela","voice":"woman_captain","fx":"clean","out":"assets/audio/voice/characters/adela.mp3","text":"제 배가 먼저 들어왔소. 내 부하들은 바다보다 내 시간 약속을 더 무서워하거든."},
+    {"id":"luca","voice":"hunter","fx":"clean","out":"assets/audio/voice/characters/luca.mp3","text":"신분증을 잃어버렸지만 지도는 있소! 내 얼굴도 꽤 정확하게 그려놨다니까."},
+    {"id":"messenger","voice":"messenger","fx":"phone","out":"assets/audio/voice/phone/messenger.mp3","text":"정식 허가증은 닻과 별 밀랍 인장입니다. 손으로 그린 문어는 인장이 아닙니다."},
+    {"id":"morgan_deny","voice":"captain","fx":"clean","out":"assets/audio/voice/characters/morgan_deny.mp3","text":"으음, 내 모자까지 실망했군. 항구 관리인에게 다시 가보리다."},
+    {"id":"jack_deny","voice":"rookie","fx":"clean","out":"assets/audio/voice/characters/jack_deny.mp3","text":"아아, 첫날부터 퇴짜라니! 허가증 그리는 연습을 더 하겠습니다."},
+    {"id":"bella_deny","voice":"merchant","fx":"clean","out":"assets/audio/voice/characters/bella_deny.mp3","text":"이런, 제 향신료보다 마음이 더 쓰리네요. 돌아가죠."},
+    {"id":"tom_deny","voice":"drunk","fx":"clean","out":"assets/audio/voice/characters/tom_deny.mp3","text":"에구, 배로 돌아가야겠군요. 어느 배였더라?"},
+    {"id":"adela_deny","voice":"woman_captain","fx":"clean","out":"assets/audio/voice/characters/adela_deny.mp3","text":"유감이군. 내 선원들에게 기다리라고 전하겠소."},
+    {"id":"luca_deny","voice":"hunter","fx":"clean","out":"assets/audio/voice/characters/luca_deny.mp3","text":"아, 실망이오. 다음에는 진짜 신분증을 찾아오겠소."}
+  ]
+}

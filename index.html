@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=5">
+  <title>해적섬 야간 검문소 | NIGHT HARBOR</title>
+  <meta name="description" content="1715년 카리브해의 해적섬에서 선원과 화물을 검문하는 코미디 미스터리 웹게임.">
+  <meta name="theme-color" content="#0b100e">
+  
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://github.com/kuris/nightharbor">
+  <meta property="og:title" content="해적섬 야간 검문소 | NIGHT HARBOR">
+  <meta property="og:description" content="1715년 카리브해 해적섬의 야간 검문관이 되어 선원과 서류를 판별하세요.">
+  <meta property="og:image" content="https://github.com/kuris/nightharborassets/img/backgrounds/title.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="해적섬 야간 검문소 | NIGHT HARBOR">
+  <meta name="twitter:description" content="1715년 카리브해 해적섬 검문 시뮬레이션. 파도는 거짓말을 하지 않는다. 선원은 가끔 한다.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='14' fill='%230b100e'/><rect x='14' y='14' width='72' height='72' rx='6' fill='none' stroke='%234ade80' stroke-width='5'/><text x='50' y='64' font-size='40' text-anchor='middle' fill='%234ade80' font-family='monospace'>當</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dongle:wght@400;700&family=Gowun+Batang:wght@400;700&family=IBM+Plex+Mono:wght@400;600;700&family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif+KR:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/visitor-animation.css">
+  <link rel="stylesheet" href="css/harbor.css">
+  
+</head>
+<body>
+<div id="app">
+
+  <!-- ================= 타이틀 ================= -->
+  <section id="screen-title" class="screen active">
+    <div class="school-sky">
+      <div class="crt-scanlines"></div>
+      <div class="fluorescent-glow"></div>
+      <div class="rain-overlay"></div>
+    </div>
+    <div class="title-wrap">
+      <div class="title-badge">1715년 6월 · 검은산호 항구 검문소</div>
+      <p class="title-kicker">NIGHT HARBOR</p>
+      <h1 class="title-main">해적섬 야간 검문소</h1>
+      <p class="title-tag">파도는 거짓말을 하지 않는다. 선원은 가끔 한다.</p>
+      <div class="title-brief">
+        1715년 6월. 오늘부터 당신은 해적섬의 야간 검문관입니다.<br>
+        선원의 서류와 화물을 대조하고, 항구 검문 수칙을 지키십시오.
+      </div>
+      <div class="title-menu">
+        <button class="btn primary" id="btn-new">검문 시작</button>
+        <button class="btn" id="btn-continue" disabled>이어하기</button>
+        <button class="btn" id="btn-codex">항구 비밀 기록 <small id="codex-count"></small></button>
+        <button class="btn" id="btn-endings-list">수집한 엔딩 <small id="endings-count"></small></button>
+        <button class="btn ghost" id="btn-help">항구 검문 수칙</button>
+        <button class="btn ghost" id="btn-settings">환경 설정</button>
+        <button class="btn ghost" id="btn-credits">제작 정보</button>
+      </div>
+      <div class="title-foot">
+        <button class="icon-btn" id="btn-mute-title" title="소리 켜기/끄기">🔊</button>
+        <span>1715년 6월 · 사운드 권장 · 진행 상황은 브라우저에 자동 저장됩니다</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 일차 소개 ================= -->
+  <section id="screen-intro" class="screen">
+    <div class="intro-wrap">
+      <div class="intro-hanja" id="intro-hanja">DAY 1</div>
+      <h2 class="intro-title" id="intro-title">DAY 1 — 첫 근무</h2>
+      <p class="intro-sub" id="intro-sub"></p>
+      <div class="intro-story" id="intro-story"></div>
+      <div class="intro-events" id="intro-events"></div>
+      <div class="bang school-paper" id="intro-bang"></div>
+      <button class="btn primary big" id="btn-start-day">항구 등불을 켠다</button>
+    </div>
+  </section>
+
+  <!-- ================= 당직 근무 (메인 게임) ================= -->
+  <section id="screen-game" class="screen">
+    <header class="topbar">
+      <div class="tb-left">
+        <strong class="harbor-brand">☠ NIGHT HARBOR</strong><span class="tb-day" id="tb-day">DAY 1</span>
+        <span class="tb-date" id="tb-date">1715.06.12 (월)</span>
+        <span class="tb-clock" id="tb-clock">22:00</span>
+      </div>
+      <div class="tb-mid">
+        <span id="tb-visitor">입항자 1 / 6</span>
+      </div>
+      <div class="tb-right">
+        <span class="tb-stat" title="보유 금화">🪙 <b id="tb-score">0</b></span>
+        <span class="tb-stat risk" id="tb-risk-wrap" title="항구 위험도">☢ <b id="tb-risk">0%</b></span>
+        <span class="tb-stat warn" title="검문 오류">⚠ <b id="tb-warn">0</b></span>
+        <button class="icon-btn phone-ind" id="btn-phone-top" title="전령 호출">🏮</button>
+        <button class="icon-btn pa-ind" id="btn-pa-top" title="항구 경고 종">🔔</button>
+        <button class="icon-btn" id="btn-ambient" title="항구 환경음">🌙</button>
+        <button class="icon-btn" id="btn-mute" title="소리 켜기/끄기">🔊</button>
+        <button class="icon-btn" id="btn-menu" title="메뉴">☰</button>
+      </div>
+    </header>
+
+    <main class="game-main">
+      <!-- 좌측: 당직실 방문 창구 -->
+      <section class="booth" id="booth">
+        <div class="scene" id="scene">
+          <div class="scene-bg">
+            <div class="hallway-perspective"></div>
+            <div class="fluorescent-tube"></div>
+            <div class="window-frame"></div>
+          </div>
+          <div class="scene-shadow-layer" id="scene-shadow-layer"></div>
+          <div class="portrait-wrap" id="portrait-human"></div>
+          <div class="reveal" id="reveal">
+            <div class="reveal-bg"></div>
+            <div class="portrait-wrap" id="portrait-true"></div>
+          </div>
+          <div class="lens" id="lens"><span class="lens-caption" id="lens-caption"></span></div>
+          <div class="scene-glass-glint" id="scene-glass-glint"></div>
+          <div class="fluorescent-overlay"></div>
+          <div class="scene-caption" id="scene-caption"></div>
+          <div class="scene-approach-status" id="scene-approach-status" aria-live="polite"></div>
+        </div>
+
+        <div class="speech school-paper" id="speech">
+          <div class="speech-name" id="speech-name"></div>
+          <div class="speech-text" id="speech-text"></div>
+          <div class="speech-more" id="speech-more">▼</div>
+        </div>
+
+        <div class="booth-actions">
+          <button class="tool-btn" id="btn-mirror" title="상반신 대조 (M)">
+            <span class="mirror-ico"></span><span>망원경 렌즈</span>
+          </button>
+          <div class="question-list" id="question-list"></div>
+        </div>
+
+        <aside class="rules-panel school-paper" id="rules-panel"></aside>
+      </section>
+
+      <!-- 우측: 당직 책상 & CCTV · 전화 · 방송 콘솔 -->
+      <section class="desk">
+        <div class="console-switcher">
+          <button class="con-tab active" data-mode="desk">★ 서류 책상</button>
+          <button class="con-tab" data-mode="cctv">🔭 망원경 <span class="badge" id="badge-cctv" hidden>!</span></button>
+          <button class="con-tab" data-mode="phone">🏮 전령·신호 <span class="badge" id="badge-phone" hidden>!</span></button>
+        </div>
+
+        <!-- 모드 1: 서류 책상 -->
+        <div class="mode-panel active" id="panel-desk">
+          <nav class="desk-tabs" id="desk-tabs"></nav>
+          <div class="desk-surface" id="desk-surface">
+            <div class="desk-light"></div>
+            <div class="desk-hint" id="desk-hint">서류를 끌어 나란히 놓고 신분증·허가증·선원 명부를 대조하세요</div>
+          </div>
+        </div>
+
+        <!-- 모드 2: 8개 관찰 지점 망원경 -->
+        <div class="mode-panel" id="panel-cctv">
+          <div class="cctv-shell">
+            <div class="cctv-screen" id="cctv-screen">
+              <div class="cctv-img-wrap" id="cctv-img-wrap"></div>
+              <div class="cctv-anomaly-layer" id="cctv-anomaly-layer"></div>
+              <div class="cctv-scanlines"></div>
+              <div class="cctv-hud">
+                <div class="cctv-hud-top">
+                  <span id="cctv-cam-label">제1부두</span>
+                  <span class="rec-dot">✦ 관찰 중</span>
+                </div>
+                <div class="cctv-hud-bot">
+                  <span id="cctv-timestamp">1715-06-12 22:00:14</span>
+                  <span id="cctv-status">평온</span>
+                </div>
+              </div>
+              <div class="cctv-off-overlay" id="cctv-off-overlay" hidden>
+                <span>LENS COVERED</span>
+                <small>렌즈 덮개가 닫혔습니다</small>
+              </div>
+            </div>
+            <div class="cctv-controls">
+              <div class="cctv-channels" id="cctv-channels"></div>
+              <div class="cctv-actions" id="cctv-actions">
+                <button class="btn small" id="btn-cctv-record">📝 관찰 기록</button>
+                <button class="btn small" id="btn-cctv-power">◐ 렌즈 덮개</button>
+                <button class="btn small" id="btn-cctv-lock">⚓ 부두 봉쇄</button>
+                <button class="btn small" id="btn-cctv-map">🗺 항구 지도</button>
+              </div>
+              <div class="cctv-log" id="cctv-log"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 모드 3: 전령 호출 & 항구 경고 종 -->
+        <div class="mode-panel" id="panel-phone">
+          <div class="comms-shell">
+            <div class="comms-card phone-box" id="phone-box">
+              <div class="comms-head">
+                <h3>🏮 전령 호출 <small id="phone-line-status">전령 대기 중</small></h3>
+              </div>
+              <div class="phone-display" id="phone-display">
+                <p class="muted">도착한 전령이 없습니다.</p>
+              </div>
+              <div class="phone-btn-row" id="phone-btn-row"></div>
+              <div class="phone-dial">
+                <span>직통 확인:</span>
+                <button class="q-chip" id="btn-call-office">🕯 항구 관리인</button>
+                <button class="q-chip" id="btn-call-principal">⚑ 경비병</button>
+                <button class="q-chip" id="btn-call-nurse">⚓ 부두장</button>
+              </div>
+            </div>
+
+            <div class="comms-card pa-box" id="pa-box">
+              <div class="comms-head">
+                <h3>🔔 항구 경고 종 <small id="pa-status">대기</small></h3>
+              </div>
+              <div class="pa-display" id="pa-display">
+                <p class="muted">현재 항구 신호가 없습니다.</p>
+              </div>
+              <div class="pa-btn-row" id="pa-btn-row">
+                <button class="btn small" id="btn-pa-curfew">📣 항구 경고 종 울리기</button>
+                <button class="btn small" id="btn-pa-cut">🔇 등불 신호 끄기</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="mode-panel" id="panel-mini"><div class="mini-stage" id="mini-stage"></div></div>
+        <!-- 하단 고정 판정 바 -->
+        <div class="stamp-bar">
+          <button class="stamp-btn pass" id="btn-pass" aria-label="상륙 허가">
+            <span class="stamp-handle"></span>
+            <span class="stamp-face">⚓</span>
+            <span class="stamp-label">상륙 허가</span>
+          </button>
+          <button class="stamp-btn check" id="btn-check" aria-label="재검문">
+            <span class="stamp-handle"></span>
+            <span class="stamp-face">⌕</span>
+            <span class="stamp-label">재검문</span>
+          </button>
+          <button class="stamp-btn deny" id="btn-deny" aria-label="상륙 거부">
+            <span class="stamp-handle"></span>
+            <span class="stamp-face">✕</span>
+            <span class="stamp-label">상륙 거부</span>
+          </button>
+        </div>
+      </section>
+    </main>
+  </section>
+
+  <!-- ================= 정산 (항구 검문일지) ================= -->
+  <section id="screen-settle" class="screen">
+    <div class="settle-wrap school-paper">
+      <h2 class="settle-title" id="settle-title">항구 검문일지 — 1일차</h2>
+      <p class="settle-sub" id="settle-sub"></p>
+      <div class="ledger" id="ledger"></div>
+      <div class="settle-total" id="settle-total"></div>
+      <div class="epilogue" id="epilogue"></div>
+      <div class="settle-actions">
+        <button class="btn" id="btn-settle-share">당직일지 복사</button>
+        <button class="btn primary big" id="btn-next-day">결말 확인</button>
+      </div>
+      <div class="settle-partner" id="settle-partner" hidden></div>
+    </div>
+  </section>
+
+  <!-- ================= 엔딩 ================= -->
+  <section id="screen-ending" class="screen">
+    <div class="ending-wrap" id="ending-wrap">
+      <div class="ending-visual" id="ending-visual"></div>
+      <div class="ending-seal" id="ending-seal">完</div>
+      <p class="ending-kicker">ENDING</p>
+      <h2 class="ending-title" id="ending-title"></h2>
+      <div class="ending-text" id="ending-text"></div>
+      <div class="ending-stats school-paper" id="ending-stats"></div>
+      <div class="ending-actions">
+        <button class="btn primary" id="btn-share">결과 복사하여 공유</button>
+        <button class="btn" id="btn-ending-codex">항구 비밀 기록</button>
+        <button class="btn" id="btn-restart">다시 근무하기</button>
+        <button class="btn ghost" id="btn-to-title">처음 화면</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="modal" id="modal" aria-hidden="true">
+  <div class="modal-box school-paper">
+    <button class="modal-close" id="modal-close" aria-label="닫기">✕</button>
+    <div class="modal-body" id="modal-body"></div>
+  </div>
+</div>
+<div id="toast-layer"></div>
+<div id="fx-flash"></div>
+
+<script src="js/scenarios.js"></script>
+<script src="js/harbor-rules.js"></script>
+<script src="js/minigames.js"></script>
+<script src="data/animation-presets.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/ambient-sfx.js"></script>
+<script src="js/voice.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/portraits.js"></script>
+<script src="js/rules.js"></script>
+<script src="js/cctv.js"></script>
+<script src="js/phone.js"></script>
+<script src="js/visitor-animation.js"></script>
+<script src="js/scene-effects.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>

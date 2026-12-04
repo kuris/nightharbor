@@ -1,0 +1,193 @@
+{
+  "project": "nightharbor",
+  "model": "z_image_turbo_1.0_q8p.ckpt",
+  "sampler": "UniPC Trailing",
+  "steps": 6,
+  "cfg": 1.0,
+  "images": [
+    {
+      "id": "title",
+      "out": "assets/img/backgrounds/title.png",
+      "width": 1024,
+      "height": 576,
+      "seed": 171511,
+      "prompt": "Wide view of a wooden harbor checkpoint window facing moonlit sea, sailing ships, tavern and stone fort, no people. Photorealistic cinematic film still, fictional 1715 Caribbean pirate harbor at night, deep navy moonlight, warm amber lanterns, aged dark wood, brass details, subtle sea mist, authentic worn fabrics, original setting, no text, no logos, no modern objects."
+    },
+    {
+      "id": "scene-bg",
+      "out": "assets/img/backgrounds/scene-bg.png",
+      "width": 768,
+      "height": 768,
+      "seed": 171512,
+      "prompt": "View from inside a wooden harbor checkpoint toward a pier and moored sailing ships, full moon above, lanterns, central space for one standing visitor, no people. Photorealistic cinematic film still, fictional 1715 Caribbean pirate harbor at night, deep navy moonlight, warm amber lanterns, aged dark wood, brass details, subtle sea mist, authentic worn fabrics, original setting, no text, no logos, no modern objects."
+    },
+    {
+      "id": "desk",
+      "out": "assets/img/backgrounds/desk.png",
+      "width": 1024,
+      "height": 576,
+      "seed": 171513,
+      "prompt": "Top-down old dark wooden harbor inspector desk, subtle planks, brass compass in lower left, ink bottle and quill at right, warm lantern spill, ample clear central area for overlaying readable HTML documents, no paper or writing. Photorealistic cinematic film still, fictional 1715 Caribbean pirate harbor at night, deep navy moonlight, warm amber lanterns, aged dark wood, brass details, subtle sea mist, authentic worn fabrics, original setting, no text, no logos, no modern objects."
+    },
+    {
+      "id": "parchment",
+      "out": "assets/img/ui/parchment.png",
+      "width": 512,
+      "height": 768,
+      "seed": 171514,
+      "prompt": "A single blank weathered 1715 harbor permit parchment sheet seen straight from above, full frame paper texture with subtle irregular torn deckle edges, hand-made fibers, creases, water stains, foxing, faded warm beige center, darker brown worn corners, warm lantern light, photorealistic prop texture. Flat evenly lit readable center, no text, no writing, no drawings, no stamps, no seals, no objects, no desk, no border frame."
+    },
+    {
+      "id": "cam01",
+      "out": "assets/img/telescope/cam01.png",
+      "width": 768,
+      "height": 432,
+      "seed": 171531,
+      "prompt": "Photorealistic cinematic night telephoto view from the harbor watch post of the first wooden dock in the same fictional 1715 Caribbean pirate harbor, a black-hulled two-mast merchant brig moored beside wet timber pilings, coiled ropes and amber lanterns, moonlit deep blue water and the distant stone fort, believable maritime details, wide horizontal film still, no people close up, no text, no UI, no illustration, no modern objects. No telescope or optical instrument visible in the scene."
+    },
+    {
+      "id": "cam02",
+      "out": "assets/img/telescope/cam02.png",
+      "width": 768,
+      "height": 432,
+      "seed": 171532,
+      "prompt": "Photorealistic cinematic night telephoto view from the harbor watch post of the second dock in the same fictional 1715 Caribbean pirate harbor, a silver-trimmed sailing ship beside wet dark timber pier, two clear mooring ropes and a dark gap between the hull and the jetty, amber lanterns, distant stone fort, moonlit deep blue water, wide horizontal film still, no text, no UI, no illustration, no modern objects. No telescope or optical instrument visible in the scene."
+    },
+    {
+      "id": "cam02_anomaly",
+      "out": "assets/img/telescope/cam02_anomaly.png",
+      "width": 768,
+      "height": 432,
+      "seed": 171533,
+      "prompt": "Photorealistic cinematic night telephoto view from the harbor watch post of the second dock in a fictional 1715 Caribbean pirate harbor, silver-trimmed sailing ship beside wet timber pier, a mysterious THIRD thick mooring rope visibly descending from the ship into dark water although no knot holds it to the pier, subtle eerie wet human silhouette standing far in the mist near the rope, warm amber lanterns and moonlit deep blue water, believable physically grounded maritime photography, wide horizontal film still, no text, no UI, no illustration, no modern objects. No telescope or optical instrument visible in the scene."
+    },
+    {
+      "id": "cam03",
+      "out": "assets/img/telescope/cam03.png",
+      "width": 768,
+      "height": 432,
+      "seed": 171534,
+      "prompt": "Photorealistic cinematic night telephoto view from the harbor watch post toward the entrance channel of the same fictional 1715 Caribbean pirate harbor, two worn stone fort towers guarding the water, distant brig under furled sails arriving through sea mist, wave reflections and warm signal lanterns, deep navy moonlight, wide horizontal film still, no text, no UI, no illustration, no modern objects. No telescope or optical instrument visible in the scene."
+    },
+    {
+      "id": "cam04",
+      "out": "assets/img/telescope/cam04.png",
+      "width": 768,
+      "height": 432,
+      "seed": 171535,
+      "prompt": "Photorealistic cinematic night telephoto view from the harbor watch post toward a lively weathered timber tavern beside the same fictional 1715 Caribbean pirate harbor, open doorway spilling warm amber light onto wet cobblestones, a few distant sailor silhouettes laughing outside, barrels, palm fronds and a moored ship beyond, deep navy moonlight, wide horizontal film still, no text, no UI, no illustration, no modern objects. No telescope or optical instrument visible in the scene."
+    },
+    {
+      "id": "cam05",
+      "out": "assets/img/telescope/cam05.png",
+      "width": 768,
+      "height": 432,
+      "seed": 171536,
+      "prompt": "Photorealistic cinematic night telephoto view from the harbor watch post of the cargo storehouse in the same fictional 1715 Caribbean pirate harbor, stacked old wooden spice crates and burlap sacks beneath a timber awning, ropes and handcart, two distant workers shifting a crate by warm lantern light, wet pier and ship masts behind, deep navy moonlight, wide horizontal film still, no text, no UI, no illustration, no modern objects. No telescope or optical instrument visible in the scene."
+    },
+    {
+      "id": "cam06",
+      "out": "assets/img/telescope/cam06.png",
+      "width": 768,
+      "height": 432,
+      "seed": 171537,
+      "prompt": "Photorealistic cinematic night telephoto view from the harbor watch post of jagged outer reefs beyond the same fictional 1715 Caribbean pirate harbor, white surf breaking against black coral rocks, distant tiny sailing ship silhouette, sea fog, pale moonlight on deep navy waves, faint lighthouse at far edge, wide horizontal film still, no text, no UI, no illustration, no modern objects. No telescope or optical instrument visible in the scene."
+    },
+    {
+      "id": "cam07",
+      "out": "assets/img/telescope/cam07.png",
+      "width": 768,
+      "height": 432,
+      "seed": 171538,
+      "prompt": "Photorealistic cinematic night telephoto view from the harbor watch post of the old stone lighthouse guarding the same fictional 1715 Caribbean pirate harbor, warm lantern beacon cutting through sea fog, waves on dark rocks and a low palm-lined shore, deep navy moonlit sky, worn masonry and believable maritime atmosphere, wide horizontal film still, no text, no UI, no illustration, no modern objects. No telescope or optical instrument visible in the scene."
+    },
+    {
+      "id": "cam08",
+      "out": "assets/img/telescope/cam08.png",
+      "width": 768,
+      "height": 432,
+      "seed": 171539,
+      "prompt": "Photorealistic cinematic night telephoto view from the harbor watch post of a moored pirate sailing ship in the same fictional 1715 Caribbean harbor, dark weathered wooden hull, furled sails, tall rigging, lantern glow from the stern, wet dock planks and calm moonlit water, distant stone fort and palm silhouettes, wide horizontal film still, no text, no UI, no illustration, no modern objects. No telescope or optical instrument visible in the scene."
+    },
+    {
+      "id": "dice_table",
+      "out": "assets/img/minigames/dice_table.png",
+      "width": 768,
+      "height": 432,
+      "seed": 171540,
+      "prompt": "Photorealistic top-down film still of a heavily worn dark wooden pirate tavern table in the Caribbean in 1715, central area completely clear for two physical dice to be overlaid, scattered old gold coins and a brass cup only along the outer edges, warm amber lantern light, scratches, knots and damp grain, realistic physical props, no dice, no paper, no text, no UI, no illustration, no modern objects."
+    },
+    {
+      "id": "cargo_crate",
+      "out": "assets/img/minigames/cargo_crate.png",
+      "width": 768,
+      "height": 432,
+      "seed": 171541,
+      "prompt": "Photorealistic cinematic top-down view inside a large opened 1715 Caribbean merchant wooden cargo crate on a dark harbor desk, four distinct compartments containing cinnamon sticks, pepper sacks, a suspicious loose double-floor plank, and an empty green glass bottle, warm lantern light, natural worn wood and shipping grime, arranged clearly for clickable overlays, no text, no UI, no illustration, no modern objects."
+    },
+    {
+      "id": "ending",
+      "out": "assets/img/backgrounds/ending.png",
+      "width": 1024,
+      "height": 576,
+      "seed": 171544,
+      "prompt": "Photorealistic cinematic wide night harbor landscape in a fictional 1715 Caribbean pirate island. An old weathered stone lighthouse with warm beacon on the left, one dark sailing ship offshore on the right, deep blue fog and moonlit water, wet wood pier below. Natural untouched scenery only, empty open sky and sea in the middle, moody film photography, no humans, no signs, no writing, no symbols, no modern objects."
+    },
+    {
+      "id": "map_chart",
+      "out": "assets/img/minigames/map_chart.png",
+      "width": 512,
+      "height": 512,
+      "seed": 171543,
+      "prompt": "An original weathered 1715 Caribbean pirate treasure map on one square piece of stained parchment, overhead flat scan, winding island coastline, four small coves, a central three-pronged anchor symbol over the outer reef, delicate inked compass rose and hand-drawn sea currents, richly detailed antique cartography, clear connected lines crossing the middle so four square pieces can be assembled, no words, no letters, no labels, no interface, no modern objects."
+    },
+    {
+      "id": "morgan",
+      "out": "assets/img/portraits/morgan.png",
+      "width": 512,
+      "height": 640,
+      "seed": 171521,
+      "prompt": "Photorealistic upper body portrait of older charismatic pirate captain, rugged bearded man, dark tricorn hat, worn brown leather coat, confident amused smile, standing at the same wooden checkpoint window, moonlit sailing ship and warm lantern behind, eye-level medium close-up, centered. Photorealistic cinematic film still, fictional 1715 Caribbean pirate harbor at night, deep navy moonlight, warm amber lanterns, aged dark wood, brass details, subtle sea mist, authentic worn fabrics, original setting, no text, no logos, no modern objects."
+    },
+    {
+      "id": "jack",
+      "out": "assets/img/portraits/jack.png",
+      "width": 512,
+      "height": 640,
+      "seed": 171522,
+      "prompt": "Photorealistic upper body portrait of young nervous male pirate recruit, ill-fitting tricorn hat, patched blue vest, eager awkward smile, standing at the same wooden checkpoint window, moonlit sailing ship and warm lantern behind, eye-level medium close-up, centered. Photorealistic cinematic film still, fictional 1715 Caribbean pirate harbor at night, deep navy moonlight, warm amber lanterns, aged dark wood, brass details, subtle sea mist, authentic worn fabrics, original setting, no text, no logos, no modern objects."
+    },
+    {
+      "id": "bella",
+      "out": "assets/img/portraits/bella.png",
+      "width": 512,
+      "height": 640,
+      "seed": 171523,
+      "prompt": "Photorealistic upper body portrait of witty adult woman spice merchant, olive skin, dark curls, brown embroidered trading coat, sly warm smile, standing at the same wooden checkpoint window, moonlit sailing ship and warm lantern behind, eye-level medium close-up, centered. Photorealistic cinematic film still, fictional 1715 Caribbean pirate harbor at night, deep navy moonlight, warm amber lanterns, aged dark wood, brass details, subtle sea mist, authentic worn fabrics, original setting, no text, no logos, no modern objects."
+    },
+    {
+      "id": "tom",
+      "out": "assets/img/portraits/tom.png",
+      "width": 512,
+      "height": 640,
+      "seed": 171524,
+      "prompt": "Photorealistic upper body portrait of middle-aged tipsy male sailor, weathered face, untidy linen shirt and red bandana, comically bewildered expression, standing at the same wooden checkpoint window, moonlit sailing ship and warm lantern behind, eye-level medium close-up, centered. Photorealistic cinematic film still, fictional 1715 Caribbean pirate harbor at night, deep navy moonlight, warm amber lanterns, aged dark wood, brass details, subtle sea mist, authentic worn fabrics, original setting, no text, no logos, no modern objects."
+    },
+    {
+      "id": "adela",
+      "out": "assets/img/portraits/adela.png",
+      "width": 512,
+      "height": 640,
+      "seed": 171525,
+      "prompt": "Photorealistic upper body portrait of commanding adult woman pirate captain, charcoal tricorn hat, dark tailored sea coat, composed sharp gaze, standing at the same wooden checkpoint window, moonlit sailing ship and warm lantern behind, eye-level medium close-up, centered. Photorealistic cinematic film still, fictional 1715 Caribbean pirate harbor at night, deep navy moonlight, warm amber lanterns, aged dark wood, brass details, subtle sea mist, authentic worn fabrics, original setting, no text, no logos, no modern objects."
+    },
+    {
+      "id": "luca",
+      "out": "assets/img/portraits/luca.png",
+      "width": 512,
+      "height": 640,
+      "seed": 171526,
+      "prompt": "Photorealistic upper body portrait of adult male treasure hunter, sun-worn face, faded green coat, map tube over shoulder, hopeful grin, standing at the same wooden checkpoint window, moonlit sailing ship and warm lantern behind, eye-level medium close-up, centered. Photorealistic cinematic film still, fictional 1715 Caribbean pirate harbor at night, deep navy moonlight, warm amber lanterns, aged dark wood, brass details, subtle sea mist, authentic worn fabrics, original setting, no text, no logos, no modern objects."
+    }
+  ]
+}
